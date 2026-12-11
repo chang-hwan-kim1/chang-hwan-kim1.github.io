@@ -54,7 +54,9 @@
 % Sub-line inside an entry: {italic left}{right}
 \newcommand{\subline}[2]{\textit{#1}\hfill{#2}\par\nopagebreak}
 % Project heading inside an entry: {title}{dates}
-\newcommand{\project}[2]{\vspace{2pt}\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r@{}}\textbf{#1} & #2\end{tabularx}\par\nopagebreak}
+\newcommand{\project}[2]{\vspace{2pt}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r@{}}\textbf{#1} & #2\end{tabularx}\par\nopagebreak}
+% Indented block of projects under one institution
+\newenvironment{projectgroup}{\begin{list}{}{\setlength{\leftmargin}{1.3em}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}\item[]}{\end{list}}
 % Gap between entries
 \newcommand{\entrygap}{\vspace{3pt}}
 % Publication item: {title}{authors}{venue and links}
@@ -152,6 +154,7 @@ Vehicle dynamics and control (vehicle--trailer systems, limit handling), time-de
 % =====================================================================
 \entryline{University of Michigan (Advisor: Prof. Gabor Orosz)}{Ann Arbor, MI, USA}
 \subline{Graduate Researcher}{Aug. 2026 -- Present}
+\begin{projectgroup}
 
 \project{Trailer Sway Mitigation via Safety-Critical Control}{Aug. 2026 -- Present}
 \begin{itemize}
@@ -162,11 +165,12 @@ Vehicle dynamics and control (vehicle--trailer systems, limit handling), time-de
 \begin{itemize}
   \item Developing control barrier function (CBF)-based safety guarantees for systems with input delay.
 \end{itemize}
-
-\entrygap
+\end{projectgroup}
+\vspace{4pt}
 \entryline{Yonsei University (Advisor: Prof. Jun Young Yoon)}{Seoul, Korea}
 \subline{Graduate Researcher}{Sep. 2024 -- Aug. 2026}
 \subline{Undergraduate Researcher}{Jan. 2023 -- Aug. 2024}
+\begin{projectgroup}
 
 \project{Control Barrier Function-Based Safety-Critical Control of 6-DOF Magnetic Levitator}{Jan. 2026 -- Aug. 2026}
 \begin{itemize}
@@ -202,8 +206,10 @@ Vehicle dynamics and control (vehicle--trailer systems, limit handling), time-de
   \item Designed a disturbance observer-based method to estimate the payload of the system.
   \item Implemented a controller that maintains the dynamic performance of the system under payload changes (C1, undergraduate thesis).
 \end{itemize}
+\end{projectgroup}
 
 % =====================================================================
+
 \section{Industry-Sponsored Projects}
 % =====================================================================
 \entry{Intelligent Controller Development for PAPS-Based Robotic C-Arm}{Sep. 2025 -- Aug. 2026}{In collaboration with GENORAY Co., Ltd.}{}
